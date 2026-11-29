@@ -1,0 +1,23 @@
+Removed Pin From Net: NetName=BT_USART3_RX Pin=IC1-77
+Removed Pin From Net: NetName=BT_USART3_TX Pin=IC1-78
+Removed Pin From Net: NetName=BT_SAI2_CLK_A Pin=IC1-80
+Removed Pin From Net: NetName=BT_SAI2_SD_A Pin=IC1-82
+Added Pin To Net: NetName=BT_USART3_TX Pin=IC1-77
+Added Pin To Net: NetName=BT_USART3_RX Pin=IC1-78
+Added Pin To Net: NetName=BT_SAI2_SD_A Pin=IC1-80
+Added Pin To Net: NetName=BT_SAI2_CLK_A Pin=IC1-82
+Added Member To Class: ClassName=microcontroller Member=Component TP4
+Added Member To Class: ClassName=microcontroller Member=Component TP5
+Added Member To Class: ClassName=microcontroller Member=Component TP6
+Added Member To Class: ClassName=microcontroller Member=Component TP7
+Added Member To Class: ClassName=microcontroller Member=Component TP10
+Added Member To Class: ClassName=microcontroller Member=Component TP11
+Added Member To Class: ClassName=microcontroller Member=Component TP12
+Added Member To Class: ClassName=microcontroller Member=Component TP13
+Added Member To Class: ClassName=microcontroller Member=Component TP14
+Added Member To Class: ClassName=microcontroller Member=Component TP15
+Added Member To Class: ClassName=microcontroller Member=Component TP16
+Added Member To Class: ClassName=microcontroller Member=Component TP17
+Added Member To Class: ClassName=microcontroller Member=Component TP18
+Added Member To Class: ClassName=microcontroller Member=Component TP19
+Added Member To Class: ClassName=microcontroller Member=Component TP20

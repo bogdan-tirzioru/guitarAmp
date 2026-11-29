@@ -1,0 +1,7 @@
+Change Component Comment : Designator=R48 Old Comment=1k New Comment=10k
+Change Component Comment : Designator=R49 Old Comment=1k New Comment=10k
+Change Component Comment : Designator=R50 Old Comment=1k New Comment=10k
+Added Component: Designator=C25(C0805)
+Add component (AddParameter): Name = "SPICEPREFIX"; Value = "C"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+12 Pin=C25-1
+Added Pin To Net: NetName=DGND Pin=C25-2
