@@ -1,0 +1,31 @@
+Removed Pin From Net: NetName=BT_USART3_TX Pin=IC5-29
+Removed Pin From Net: NetName=BT_USART3_RX Pin=IC5-30
+Added Component: Designator=R6(R0603)
+Add component (AddParameter): Name = "SPICEPREFIX"; Value = "R"; VariantName = "[No Variations]"
+Added Component: Designator=R7(R0603)
+Add component (AddParameter): Name = "SPICEPREFIX"; Value = "R"; VariantName = "[No Variations]"
+Added Component: Designator=R8(R0603)
+Add component (AddParameter): Name = "SPICEPREFIX"; Value = "R"; VariantName = "[No Variations]"
+Added Component: Designator=R9(R0603)
+Add component (AddParameter): Name = "SPICEPREFIX"; Value = "R"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=BT_USART3_TX Pin=R6-2
+Added Pin To Net: NetName=BT_USART3_RX Pin=R7-2
+Added Pin To Net: NetName=DGND Pin=R8-1
+Added Pin To Net: NetName=+5V Pin=R9-2
+Added Pin To Net: NetName=NetIC5_22 Pin=IC5-22
+Added Pin To Net: NetName=NetIC5_22 Pin=R9-1
+Added Net: Name=NetIC5_22
+Added Pin To Net: NetName=NetIC5_29 Pin=IC5-29
+Added Pin To Net: NetName=NetIC5_29 Pin=R6-1
+Added Net: Name=NetIC5_29
+Added Pin To Net: NetName=NetIC5_30 Pin=IC5-30
+Added Pin To Net: NetName=NetIC5_30 Pin=R7-1
+Added Net: Name=NetIC5_30
+Added Pin To Net: NetName=NetIC5_31 Pin=IC5-31
+Added Pin To Net: NetName=NetIC5_31 Pin=R8-2
+Added Net: Name=NetIC5_31
+Added Member To Class: ClassName=powersupply Member=Component C25 0.33u
+Added Member To Class: ClassName=bluetooth Member=Component R6 0
+Added Member To Class: ClassName=bluetooth Member=Component R7 0
+Added Member To Class: ClassName=bluetooth Member=Component R8 DNP
+Added Member To Class: ClassName=bluetooth Member=Component R9 DNP
