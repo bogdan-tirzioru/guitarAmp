@@ -21,6 +21,10 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "app_config.h"
+#include "codec_app.h"
+#include "poc_console.h"
+#include "poc_i2c_scan.h"
 
 /* USER CODE END Includes */
 
@@ -51,6 +55,10 @@ DMA_HandleTypeDef hdma_sai1_b;
 UART_HandleTypeDef huart1;
 
 /* USER CODE BEGIN PV */
+static uint32_t led_last_toggle;
+#if GUITARAMP_CODEC_ENABLE
+static codec_app_state_t last_codec_state;
+#endif
 
 /* USER CODE END PV */
 
@@ -120,6 +128,26 @@ int main(void)
   MX_I2C1_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
+  /* LED0 on: clocks and GPIO are up. LED1 blinks in the main loop. */
+  HAL_GPIO_WritePin(LED0_GPIO_Port, LED0_Pin, GPIO_PIN_SET);
+  poc_console_init(&huart1);
+  poc_console_write("\r\nguitarAmp POC on BA1 (STM32H750)\r\n");
+  poc_console_printf("CPU clock: %lu Hz\r\n", (unsigned long)HAL_RCC_GetSysClockFreq());
+  poc_console_printf("SAI1 kernel clock: %lu Hz\r\n",
+                     (unsigned long)HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_SAI1));
+
+  (void)poc_i2c_scan(&hi2c1);
+
+#if GUITARAMP_CODEC_ENABLE
+  poc_console_write("codec: starting\r\n");
+  codec_app_start(&hi2c1, &hsai_BlockA1);
+  last_codec_state = codec_app_state;
+  poc_console_printf("codec: state=%u result=%u\r\n",
+                     (unsigned)codec_app_state, (unsigned)codec_app_result);
+#else
+  poc_console_write("codec: disabled\r\n");
+#endif
+  led_last_toggle = HAL_GetTick();
 
   /* USER CODE END 2 */
 
@@ -130,6 +158,21 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+#if GUITARAMP_CODEC_ENABLE
+    codec_app_process();
+    if (last_codec_state != codec_app_state)
+    {
+      last_codec_state = codec_app_state;
+      poc_console_printf("codec: state=%u result=%u\r\n",
+                         (unsigned)codec_app_state, (unsigned)codec_app_result);
+    }
+#endif
+    uint32_t now = HAL_GetTick();
+    if ((uint32_t)(now - led_last_toggle) >= 500U)
+    {
+      led_last_toggle = now;
+      HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
+    }
   }
   /* USER CODE END 3 */
 }

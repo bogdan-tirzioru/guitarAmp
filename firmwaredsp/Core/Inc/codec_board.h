@@ -1,6 +1,6 @@
 #ifndef CODEC_BOARD_H
 #define CODEC_BOARD_H
-#include "stm32h5xx_hal.h"
+#include "main.h"
 #include "tlv320aic3104.h"
 #ifdef __cplusplus
 extern "C" {
